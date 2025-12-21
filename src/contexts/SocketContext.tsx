@@ -26,7 +26,10 @@ export const SocketProvider = ({ children }: { children: React.ReactNode }) => {
     }
 
     setIsLoading(true);
-    const socketInstance = io(process.env.NEXT_PUBLIC_SOCKET_URL!, {
+    const socketInstance = io("/", {
+      path: "/socket.io",
+      withCredentials: true,
+      transports: ["polling", "websocket"],
       auth: {
         token: session.access_token,
       },
